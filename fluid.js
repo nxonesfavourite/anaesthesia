@@ -563,12 +563,30 @@
   const markScroll = () => { scrollingUntil = performance.now() + 300; };
   addEventListener("scroll", markScroll, { passive: true });
   addEventListener("wheel", markScroll, { passive: true });
+  // scroll probe: some browsers (e.g. Firefox with hardware acceleration off) report a real GPU
+  // and run fine at rest, but composite the full-res canvas on the CPU, so frames slow down only
+  // while the page scrolls. Compare frame intervals during scrolling with those at rest.
+  const idleGaps = [], scrollGaps = [];
+  let prevFrame = 0;
+  const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
   function update(now) {
     requestAnimationFrame(update);
     if (!lite) {
       // skip the first 30 frames (page load jank), then time the next 90
       if (++probeFrames === 30) probeStart = now;
       if (probeFrames === 120 && (now - probeStart) / 90 > 33) goLite();
+      const gap = now - prevFrame;
+      if (prevFrame && probeFrames > 30 && gap < 200) {
+        const bucket = now < scrollingUntil ? scrollGaps : idleGaps;
+        bucket.push(gap);
+        if (bucket.length > 120) bucket.shift();
+        if (scrollGaps.length >= 30 && idleGaps.length >= 30) {
+          const idle = median(idleGaps), moving = median(scrollGaps);
+          if (moving > Math.max(idle * 1.35, idle + 4)) goLite();
+          scrollGaps.length = 0;
+        }
+      }
+      prevFrame = now;
     }
     if (lite && (now < scrollingUntil || now - lastDraw < 33)) return;
     const dt = Math.min((now - last) / 1000, 1 / 60) * CFG.TIME_SCALE;
