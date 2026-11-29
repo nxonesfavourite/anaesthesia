@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — ANSTH Music</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Michroma&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="dashboard.css?v=1" />
+</head>
+<body class="dash">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header dash-header" id="top">
+    <a href="index.html" class="brand" aria-label="ANSTH Music, home">
+      <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    </a>
+    <nav class="dash-nav" aria-label="Dashboard">
+      <a href="#overview" data-view="overview">Home</a>
+      <a href="#releases" data-view="releases">Releases</a>
+      <a href="#demos" data-view="demos">Demos</a>
+      <a href="#royalties" data-view="royalties">Royalties</a>
+    </nav>
+    <div class="dash-account">
+      <label class="view-as" id="viewAsWrap" hidden>
+        <span>View as</span>
+        <select id="viewAs"></select>
+      </label>
+      <span class="me">
+        <span class="me-avatar" id="meAvatar" aria-hidden="true"></span>
+        <span class="me-text"><b id="meName"></b><small id="meRole">Artist</small></span>
+      </span>
+      <button class="btn btn-sm" type="button" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <p class="preview-bar" id="previewBar" hidden>Preview with sample data. Fill in <code>auth-config.js</code> to connect real logins.</p>
+
+  <main id="main" class="dash-main" aria-busy="true">
+    <p class="dash-loading" id="dashLoading">Loading…</p>
+
+    <!-- ===== HOME ===== -->
+    <section class="dash-view" data-view="overview" hidden aria-labelledby="helloTitle">
+      <div class="hello-grid">
+        <div class="hello">
+          <p class="eyebrow-sm" id="today"></p>
+          <h1 id="helloTitle" class="hello-title"></h1>
+          <p class="hello-sub">The label is listening.</p>
+          <div class="hello-actions">
+            <button class="btn btn-solid" type="button" data-open="demoModal">Submit a demo</button>
+            <a class="btn" href="#releases" data-view-link="releases">View releases</a>
+          </div>
+        </div>
+        <aside class="hello-side" aria-label="At a glance">
+          <div id="nextRelease"></div>
+          <dl class="glance">
+            <div><dt id="lastStmtLabel">Latest statement</dt><dd id="lastStmt">—</dd></div>
+            <div><dt>Available to request</dt><dd id="available">—</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="action-list" id="actionList"></div>
+
+      <div class="marquee" id="marquee" aria-hidden="true" hidden><div class="marquee-track" id="marqueeTrack"></div></div>
+
+      <div class="dash-cols">
+        <div class="panel">
+          <div class="panel-head"><h2>In flight</h2><span class="count" id="inFlightCount"></span></div>
+          <ul class="rows" id="inFlight"></ul>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Recent</h2></div>
+          <ol class="timeline" id="activity"></ol>
+        </div>
+      </div>
+
+      <div class="panel" id="catalogPanel" hidden>
+        <div class="panel-head"><h2>Your catalogue</h2><span class="count" id="catalogCount"></span></div>
+        <div class="release-grid dash-catalog" id="catalog"></div>
+      </div>
+    </section>
+
+    <!-- ===== RELEASES ===== -->
+    <section class="dash-view" data-view="releases" hidden aria-labelledby="relTitle">
+      <div class="view-head">
+        <h1 id="relTitle" class="view-title">Releases</h1>
+        <div class="seg" role="group" aria-label="Filter releases">
+          <button type="button" class="seg-btn is-on" data-rel-filter="upcoming" aria-pressed="true">Upcoming <span id="cntUpcoming"></span></button>
+          <button type="button" class="seg-btn" data-rel-filter="live" aria-pressed="false">Released <span id="cntLive"></span></button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="dtable">
+          <thead><tr><th scope="col">Release</th><th scope="col">Status</th><th scope="col">Release date</th><th scope="col"><span class="sr">Links</span></th></tr></thead>
+          <tbody id="releaseRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== DEMOS ===== -->
+    <section class="dash-view" data-view="demos" hidden aria-labelledby="demoTitle">
+      <div class="view-head">
+        <h1 id="demoTitle" class="view-title">Demos</h1>
+        <button class="btn btn-solid" type="button" data-open="demoModal">Submit a demo</button>
+      </div>
+      <ol class="steps" aria-label="How a demo moves">
+        <li>Submitted</li><li>Listening</li><li>Shortlisted</li><li>Accepted</li>
+      </ol>
+      <div class="table-wrap">
+        <table class="dtable">
+          <thead><tr><th scope="col">Demo</th><th scope="col">Status</th><th scope="col">Sent</th><th scope="col">From the label</th></tr></thead>
+          <tbody id="demoRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== ROYALTIES ===== -->
+    <section class="dash-view" data-view="royalties" hidden aria-labelledby="royTitle">
+      <div class="view-head"><h1 id="royTitle" class="view-title">Royalties</h1></div>
+      <div class="cards">
+        <div class="card">
+          <p class="card-label">Available to request</p>
+          <p class="card-num" id="balanceBig">—</p>
+          <button class="btn btn-solid btn-sm" type="button" data-open="payoutModal" id="payoutBtn">Request payout</button>
+          <p class="field-hint" id="payoutHint" hidden></p>
+        </div>
+        <div class="card">
+          <p class="card-label">Earned in <span id="yearLabel"></span></p>
+          <p class="card-num" id="yearTotal">—</p>
+          <p class="field-hint">Sum of this year's statements.</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Paid out</p>
+          <p class="card-num" id="paidTotal">—</p>
+          <p class="field-hint">All payouts marked as paid.</p>
+        </div>
+      </div>
+      <div class="dash-cols">
+        <div class="panel">
+          <div class="panel-head"><h2>Statements</h2></div>
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead><tr><th scope="col">Period</th><th scope="col" class="num">Amount</th><th scope="col"><span class="sr">Download</span></th></tr></thead>
+              <tbody id="stmtRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Payouts</h2></div>
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead><tr><th scope="col">Requested</th><th scope="col" class="num">Amount</th><th scope="col">Status</th></tr></thead>
+              <tbody id="payoutRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== modals ===== -->
+  <dialog class="modal" id="demoModal" aria-labelledby="demoModalTitle">
+    <form class="demo-form" id="dashDemoForm" method="dialog" novalidate>
+      <h2 id="demoModalTitle">Submit a demo</h2>
+      <div class="field">
+        <label for="dTitle">Working title</label>
+        <input id="dTitle" type="text" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="dLink">Link to the track</label>
+        <input id="dLink" type="url" required inputmode="url" placeholder="https://" aria-describedby="dLinkHint" />
+        <p class="field-hint" id="dLinkHint">SoundCloud, YouTube, WeTransfer or Google Drive. Private links are fine.</p>
+      </div>
+      <div class="field">
+        <label for="dNote">Note <span class="optional">(optional)</span></label>
+        <textarea id="dNote" rows="4" maxlength="3000" placeholder="Release idea, collaborators, anything we should know"></textarea>
+      </div>
+      <p class="field-error" id="dError" aria-live="polite"></p>
+      <div class="auth-actions">
+        <button class="btn btn-solid" type="submit" id="dSend">Send demo</button>
+        <button class="link-btn" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="payoutModal" aria-labelledby="payoutModalTitle">
+    <form class="demo-form" id="payoutForm" method="dialog" novalidate>
+      <h2 id="payoutModalTitle">Request payout</h2>
+      <div class="field">
+        <label for="pAmount">Amount</label>
+        <input id="pAmount" type="number" required min="1" step="0.01" inputmode="decimal" aria-describedby="pHint" />
+        <p class="field-hint" id="pHint"></p>
+      </div>
+      <p class="field-error" id="pError" aria-live="polite"></p>
+      <div class="auth-actions">
+        <button class="btn btn-solid" type="submit" id="pSend">Request</button>
+        <button class="link-btn" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    <p>© <span id="year"></span> ANAESTHESIA Music</p>
+    <a class="to-top" id="contactLink" href="#">Contact the label</a>
+  </footer>
+
+  <script src="auth-config.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="script.js?v=5"></script>
+  <script src="dashboard.js?v=1"></script>
+  <script src="fluid.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artist login — ANSTH Music</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Michroma&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="dashboard.css?v=1" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a href="index.html" class="brand" aria-label="ANSTH Music, home">
+      <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html#releases">Releases</a>
+      <a href="index.html#artists">Artists</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="login.html" class="nav-login" aria-current="true">Login</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="auth-page" aria-labelledby="authTitle">
+      <p class="eyebrow-sm">ANSTH Music artists</p>
+      <h1 id="authTitle" class="submit-title">Log in</h1>
+
+      <p class="auth-note" id="previewNote" hidden>
+        Logins are not connected yet. You can
+        <a href="dashboard.html?preview">preview the dashboard with sample data</a>.
+      </p>
+
+      <!-- sign in -->
+      <form class="demo-form" id="loginForm" novalidate>
+        <div class="field">
+          <label for="lEmail">E-mail</label>
+          <input id="lEmail" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="lPass">Password</label>
+          <input id="lPass" type="password" required autocomplete="current-password" />
+        </div>
+        <p class="field-error" id="loginError" aria-live="polite"></p>
+        <div class="auth-actions">
+          <button class="btn btn-solid" type="submit" id="loginBtn">Log in</button>
+          <button class="link-btn" type="button" id="forgotBtn">Forgot password?</button>
+        </div>
+      </form>
+
+      <!-- reset link request -->
+      <form class="demo-form" id="forgotForm" novalidate hidden>
+        <p class="auth-note">Enter your e-mail and we'll send you a link to set a new password.</p>
+        <div class="field">
+          <label for="fEmail2">E-mail</label>
+          <input id="fEmail2" type="email" required autocomplete="email" />
+        </div>
+        <p class="field-error" id="forgotError" aria-live="polite"></p>
+        <p class="field-hint" id="forgotDone" aria-live="polite" hidden>If that address has an account, the link is on its way.</p>
+        <div class="auth-actions">
+          <button class="btn btn-solid" type="submit" id="forgotSend">Send link</button>
+          <button class="link-btn" type="button" id="backToLogin">Back to log in</button>
+        </div>
+      </form>
+
+      <!-- set password (after an invite or a reset link) -->
+      <form class="demo-form" id="setPassForm" novalidate hidden>
+        <p class="auth-note">Choose a password for your artist account.</p>
+        <div class="field">
+          <label for="nPass">New password</label>
+          <input id="nPass" type="password" required minlength="8" autocomplete="new-password" aria-describedby="nPassHint" />
+          <p class="field-hint" id="nPassHint">At least 8 characters.</p>
+        </div>
+        <p class="field-error" id="setPassError" aria-live="polite"></p>
+        <div class="auth-actions">
+          <button class="btn btn-solid" type="submit" id="setPassBtn">Save and continue</button>
+        </div>
+      </form>
+
+      <p class="auth-foot">Accounts are created by the label for signed artists. Not on the label yet? <a href="submit.html">Submit a demo</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    <p>© <span id="year"></span> ANAESTHESIA Music</p>
+  </footer>
+
+  <script src="auth-config.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="login.js?v=1"></script>
+  <script src="fluid.js?v=4"></script>
+</body>
+</html>

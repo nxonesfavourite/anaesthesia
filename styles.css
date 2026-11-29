@@ -444,6 +444,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   .main-nav { margin: 0 auto; width: 100%; max-width: 440px; justify-content: space-between; gap: 0; }
   .main-nav a { padding: 0 4px; font-size: 13px; letter-spacing: .06em; }
   .main-nav a::after { left: 4px; right: 4px; }
+  /* artist login sits on the logo row so the four section links still fit */
+  .main-nav .nav-login { position: absolute; top: 8px; right: calc(var(--gutter) - 4px); }
   .eyebrow { letter-spacing: .32em; padding-left: .32em; }
   .divider { margin-top: 36px; gap: 20px; }
   .divider i { width: 56px; }
