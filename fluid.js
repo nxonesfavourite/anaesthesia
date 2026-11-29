@@ -60,7 +60,7 @@
   /* ---------------- lite mode ----------------
      Without hardware acceleration the browser draws WebGL and CSS effects on the CPU,
      which steals the frames page scrolling needs. Lite mode (html.lite) renders the smoke
-     at low resolution, freezes it while the page scrolls and drops costly CSS effects.
+     at lower resolution, caps it at 60 fps and drops costly CSS effects.
      Turned on by a software renderer, a slow first few seconds, or ?lite in the URL. */
   let lite = false;
   function goLite() {
@@ -365,7 +365,9 @@
     pressure = doubleFbo(sim.w, sim.h, R, gl.NEAREST);
   }
 
-  const pxRatio = () => (lite ? 0.5 : Math.min(devicePixelRatio || 1, 2));
+  const LITE_SCALE = 0.75;   // canvas px per CSS px in lite mode (normal: devicePixelRatio, up to 2)
+  const LITE_FPS = 60;       // smoke redraws per second in lite mode, also while scrolling
+  const pxRatio = () => (lite ? LITE_SCALE : Math.min(devicePixelRatio || 1, 2));
   function resizeCanvas() {
     const w = Math.max(1, Math.floor(innerWidth * pxRatio())), h = Math.max(1, Math.floor(innerHeight * pxRatio()));
     if (canvas.width === w && canvas.height === h) return false;
@@ -558,7 +560,7 @@
   let last = performance.now(), paused = false;
   // frame-time probe: if the first ~1.5 s average under ~30 fps, switch to lite
   let probeFrames = 0, probeStart = 0;
-  // in lite mode the smoke holds still while the page scrolls, and runs at ~30 fps otherwise
+  // in lite mode the smoke is capped at LITE_FPS; scrollingUntil feeds the scroll probe below
   let scrollingUntil = 0, lastDraw = 0;
   const markScroll = () => { scrollingUntil = performance.now() + 300; };
   addEventListener("scroll", markScroll, { passive: true });
@@ -588,7 +590,7 @@
       }
       prevFrame = now;
     }
-    if (lite && (now < scrollingUntil || now - lastDraw < 33)) return;
+    if (lite && now - lastDraw < 1000 / LITE_FPS - 2) return;
     const dt = Math.min((now - last) / 1000, 1 / 60) * CFG.TIME_SCALE;
     last = now; lastDraw = now;
     if (resizeCanvas()) initFramebuffers();
