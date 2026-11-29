@@ -14,11 +14,8 @@ const SITE = {
   ],
 
   socials: [
-    { name: "Spotify",    url: "#" },
-    { name: "SoundCloud", url: "#" },
-    { name: "YouTube",    url: "#" },
-    { name: "Instagram",  url: "#" },
-    { name: "TikTok",     url: "#" },
+    { name: "YouTube",    url: "https://www.youtube.com/@anaesthesia700" },
+    { name: "Instagram",  url: "https://www.instagram.com/ansth.music/" },
   ],
 
   // ARTISTS: one entry per artist. Used by the Artists list, the artist page
