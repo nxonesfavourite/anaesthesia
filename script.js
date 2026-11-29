@@ -602,6 +602,92 @@ if (IS_ARTIST) {
   }
 }
 
+/* ---------- demo submission: submit.html ---------- */
+// The site is static, so the form posts to FormSubmit (formsubmit.co), which e-mails
+// every submission (with the cover attached) to SITE.email. The very first submission
+// sends an activation e-mail to that address; click it once and the form is live.
+const demoForm = $("#demoForm");
+if (demoForm) {
+  const TRACK_HOSTS = /(^|\.)(soundcloud\.com|on\.soundcloud\.com|youtube\.com|youtu\.be|wetransfer\.com|we\.tl)$/i;
+  const MAX_COVER = 5 * 1024 * 1024;
+  const cover = $("#fCover"), drop = $("#coverDrop"), note = $("#coverLabelNote");
+  const coverErr = drop.parentElement.querySelector(".field-error");
+  const here = location.href.split(/[?#]/)[0];
+
+  if (new URLSearchParams(location.search).get("sent")) {
+    demoForm.hidden = true;
+    $("#formDone").hidden = false;
+  }
+  demoForm.action = "https://formsubmit.co/" + SITE.email;
+  demoForm.querySelector('input[name="cover"]:checked').closest(".choice").classList.add("is-on");
+  $("#formNext").value = here + "?sent=1";
+
+  const setErr = (input, msg) => {
+    const box = input.closest(".field").querySelector(".field-error");
+    box.textContent = msg || "";
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    return !msg;
+  };
+  const labelMakesCover = () => demoForm.querySelector('input[name="cover"]:checked').dataset.cover === "label";
+
+  // cover choice: own file vs. label makes it
+  demoForm.querySelectorAll('input[name="cover"]').forEach((r) =>
+    r.addEventListener("change", () => {
+      const label = labelMakesCover();
+      demoForm.querySelectorAll(".choice").forEach((c) => c.classList.toggle("is-on", c.querySelector("input").checked));
+      drop.hidden = label;
+      note.hidden = !label;
+      cover.disabled = label; // disabled inputs are not sent
+      coverErr.textContent = "";
+    })
+  );
+
+  // preview chosen image
+  cover.addEventListener("change", () => {
+    const f = cover.files[0];
+    const prev = $("#coverPreview");
+    coverErr.textContent = "";
+    if (!f) { $("#coverName").textContent = "Choose an image"; prev.style.backgroundImage = ""; drop.classList.remove("has-file"); return; }
+    if (f.size > MAX_COVER) coverErr.textContent = "That image is over 5 MB, please pick a smaller one.";
+    $("#coverName").textContent = f.name;
+    prev.style.backgroundImage = `url("${URL.createObjectURL(f)}")`;
+    drop.classList.add("has-file");
+  });
+
+  const checks = {
+    fArtist: (v) => (v.trim() ? "" : "Tell us your artist name."),
+    fEmail: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Enter a valid e-mail so we can reply."),
+    fTrack: (v) => {
+      try {
+        const u = new URL(v.trim());
+        if (!/^https?:$/.test(u.protocol)) throw 0;
+        return TRACK_HOSTS.test(u.hostname) ? "" : "Use a SoundCloud, YouTube or WeTransfer link.";
+      } catch (e) { return "Paste the full link, starting with https://"; }
+    },
+  };
+  Object.keys(checks).forEach((id) =>
+    $("#" + id).addEventListener("blur", (e) => e.target.value && setErr(e.target, checks[id](e.target.value)))
+  );
+
+  demoForm.addEventListener("submit", (e) => {
+    let ok = true, first = null;
+    Object.keys(checks).forEach((id) => {
+      const el = $("#" + id);
+      if (!setErr(el, checks[id](el.value))) { ok = false; first = first || el; }
+    });
+    if (!labelMakesCover()) {
+      const f = cover.files[0];
+      const msg = !f ? "Attach your cover, or choose “Make one for me”." : f.size > MAX_COVER ? "That image is over 5 MB, please pick a smaller one." : "";
+      coverErr.textContent = msg;
+      if (msg) { ok = false; first = first || cover; }
+    }
+    if (!ok) { e.preventDefault(); first.focus(); return; }
+    const btn = $("#formSubmit");
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+  });
+}
+
 /* ---------- header state + current section in nav ---------- */
 const header = $(".site-header");
 const navLinks = [...document.querySelectorAll(".main-nav a")].filter((a) => a.getAttribute("href").startsWith("#"));

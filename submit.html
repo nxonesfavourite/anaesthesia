@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Submit a demo — ANSTH Music</title>
+  <meta name="description" content="Send your demo to ANAESTHESIA Music (ANSTH Music)." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Michroma&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a href="index.html" class="brand" aria-label="ANSTH Music, home">
+      <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html#playlist">Playlists</a>
+      <a href="index.html#releases">Releases</a>
+      <a href="index.html#artists">Artists</a>
+      <a href="index.html#contact" aria-current="true">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="artist-hero submit-page" aria-labelledby="submitTitle">
+      <a class="back" href="index.html#contact">&larr; Back to contact</a>
+      <p class="eyebrow-sm">ANSTH Music</p>
+      <h1 id="submitTitle" class="submit-title">Submit a demo</h1>
+
+      <div class="form-done" id="formDone" hidden>
+        <p class="artist-bio">Thanks, your demo is in. We listen to everything and reply when it fits the label.</p>
+        <a class="btn" href="index.html">Back to the label</a>
+      </div>
+
+      <!-- action + hidden fields are filled in script.js from SITE.email -->
+      <form class="demo-form" id="demoForm" method="POST" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_subject" value="New demo submission — ANSTH Music" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" id="formNext" value="" />
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="field">
+          <label for="fArtist">Artist name</label>
+          <input id="fArtist" name="artist" type="text" required autocomplete="nickname" maxlength="120" />
+          <p class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="fTrack">Link to the track</label>
+          <input id="fTrack" name="track_link" type="url" required inputmode="url" placeholder="https://" aria-describedby="fTrackHint" />
+          <p class="field-hint" id="fTrackHint">SoundCloud, YouTube or WeTransfer. Private links are fine.</p>
+          <p class="field-error" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Cover art</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="cover" value="Artist has a cover (attached)" data-cover="own" checked /> <span>I have a cover</span></label>
+            <label class="choice"><input type="radio" name="cover" value="Label should make the cover" data-cover="label" /> <span>Make one for me</span></label>
+          </div>
+          <div class="file-drop" id="coverDrop">
+            <input id="fCover" name="attachment" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="fCoverHint" />
+            <label for="fCover" class="file-label">
+              <span class="file-preview" id="coverPreview" aria-hidden="true"></span>
+              <span class="file-text"><span id="coverName">Choose an image</span><small id="fCoverHint">JPG, PNG or WEBP, up to 5 MB. Square works best.</small></span>
+            </label>
+          </div>
+          <p class="field-hint" id="coverLabelNote" hidden>No problem, we'll design the cover with you.</p>
+          <p class="field-error" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="fEmail">Your e-mail</label>
+          <input id="fEmail" name="email" type="email" required autocomplete="email" />
+          <p class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="fMessage">Message <span class="optional">(optional)</span></label>
+          <textarea id="fMessage" name="message" rows="5" maxlength="3000" placeholder="Anything we should know: release date, genre, socials, collaborators…"></textarea>
+        </div>
+
+        <button class="btn btn-solid" type="submit" id="formSubmit">Send demo</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    <p>© <span id="year"></span> ANAESTHESIA Music</p>
+    <a href="#top" class="to-top">Back to top</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="smooth-scroll.js?v=2"></script>
+  <script src="script.js?v=3"></script>
+  <script src="fluid.js?v=4"></script>
+</body>
+</html>

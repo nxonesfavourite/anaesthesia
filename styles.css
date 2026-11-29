@@ -320,6 +320,81 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .socials a:hover { color: var(--smoke); }
 
+.btn-solid { background: var(--smoke); color: var(--black); border-color: var(--smoke); cursor: pointer; font-family: var(--body); }
+.btn-solid:hover { background: transparent; color: var(--smoke); }
+.btn-solid:disabled { opacity: .5; cursor: progress; }
+.demo-cta { margin-top: 12px; }
+
+/* ---------- demo submission page ---------- */
+.submit-page { max-width: 760px; }
+.submit-title {
+  margin: 0 0 clamp(32px, 5vw, 56px);
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.01em;
+}
+.demo-form { display: grid; gap: clamp(24px, 3.2vw, 34px); }
+.form-done[hidden], .demo-form[hidden], [hidden] { display: none !important; }
+.field { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 10px; }
+.field > label, .field > legend {
+  padding: 0; font-size: var(--t-sm); letter-spacing: .08em; text-transform: uppercase; color: var(--ash);
+}
+.field > legend { margin-bottom: 10px; }
+.optional { text-transform: none; letter-spacing: 0; opacity: .75; }
+.demo-form input[type="text"], .demo-form input[type="url"], .demo-form input[type="email"], .demo-form textarea {
+  width: 100%; min-height: 52px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, .55);
+  border: 1px solid var(--hairline-strong); border-radius: 0;
+  color: var(--smoke); font: 400 var(--t-base)/1.5 var(--body);
+  transition: border-color .2s, background-color .2s;
+}
+.demo-form textarea { resize: vertical; min-height: 140px; }
+.demo-form input::placeholder, .demo-form textarea::placeholder { color: rgba(255, 255, 255, .35); }
+.demo-form input:focus, .demo-form textarea:focus { outline: none; border-color: var(--smoke); background: rgba(0, 0, 0, .75); }
+.demo-form [aria-invalid="true"] { border-color: #ff8a8a; }
+.field-hint { margin: 0; font-size: var(--t-sm); color: var(--ash); }
+.field-error { margin: 0; font-size: var(--t-sm); color: #ff8a8a; }
+.field-error:empty { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  padding: 0 20px; border: 1px solid var(--hairline-strong); border-radius: 999px;
+  font-size: var(--t-sm); cursor: pointer; color: var(--ash);
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  border: 1px solid currentColor; transition: background-color .2s;
+}
+.choice.is-on { color: var(--black); background: var(--smoke); border-color: var(--smoke); }
+.choice.is-on::before { background: currentColor; }
+.choice:has(input:focus-visible) { outline: 2px solid var(--smoke); outline-offset: 4px; }
+
+.file-drop { position: relative; }
+.file-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-label {
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px; border: 1px dashed var(--hairline-strong);
+  background: rgba(0, 0, 0, .45); transition: border-color .2s, background-color .2s;
+}
+.file-drop:hover .file-label, .file-drop input:focus-visible + .file-label { border-color: var(--smoke); background: rgba(0, 0, 0, .7); }
+.file-drop input:focus-visible + .file-label { outline: 2px solid var(--smoke); outline-offset: 4px; }
+.file-preview {
+  flex: 0 0 auto; width: 72px; height: 72px;
+  border: 1px solid var(--hairline); background: #0a0a0a center / cover no-repeat;
+  position: relative;
+}
+.file-drop:not(.has-file) .file-preview::after {
+  content: "+"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 1.6rem; color: var(--ash);
+}
+.file-text { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.file-text small { font-size: var(--t-sm); color: var(--ash); }
+.demo-form .btn-solid { justify-self: start; min-height: 52px; padding: 0 32px; font-size: var(--t-base); }
+
 /* ---------- footer ---------- */
 .site-footer {
   border-top: 1px solid var(--hairline);
