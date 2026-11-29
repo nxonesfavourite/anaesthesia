@@ -1,7 +1,8 @@
-/* Smooth, inertial page scrolling (Lenis). Native scroll on touch devices; off for reduced motion. */
+/* Smooth, inertial page scrolling (Lenis). Native scroll on touch devices.
+   Deliberately NOT disabled for prefers-reduced-motion: Windows reports "reduce" whenever
+   "Animation effects" is off, which silently killed the effect for the site owner. */
 (() => {
   if (typeof Lenis === "undefined") return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const lenis = new Lenis({
     duration: 1.2,
