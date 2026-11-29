@@ -3,7 +3,7 @@
    Edit everything below to fill the site with real data.
    ========================================================= */
 const SITE = {
-  email: "demo@anaesthesia.music",            // <- your contact e-mail
+  email: "contact@ansthmusic.com",            // <- your contact e-mail
 
   // Label playlists. cover: path to an image; leave empty for a generative smoke cover.
   playlists: [
@@ -608,7 +608,7 @@ if (IS_ARTIST) {
 // sends an activation e-mail to that address; click it once and the form is live.
 const demoForm = $("#demoForm");
 if (demoForm) {
-  const TRACK_HOSTS = /(^|\.)(soundcloud\.com|on\.soundcloud\.com|youtube\.com|youtu\.be|wetransfer\.com|we\.tl)$/i;
+  const TRACK_HOSTS = /(^|\.)(soundcloud\.com|on\.soundcloud\.com|youtube\.com|youtu\.be|wetransfer\.com|we\.tl|drive\.google\.com)$/i;
   const MAX_COVER = 5 * 1024 * 1024;
   const cover = $("#fCover"), drop = $("#coverDrop"), note = $("#coverLabelNote");
   const coverErr = drop.parentElement.querySelector(".field-error");
@@ -661,7 +661,7 @@ if (demoForm) {
       try {
         const u = new URL(v.trim());
         if (!/^https?:$/.test(u.protocol)) throw 0;
-        return TRACK_HOSTS.test(u.hostname) ? "" : "Use a SoundCloud, YouTube or WeTransfer link.";
+        return TRACK_HOSTS.test(u.hostname) ? "" : "Use a SoundCloud, YouTube, WeTransfer or Google Drive link.";
       } catch (e) { return "Paste the full link, starting with https://"; }
     },
   };
