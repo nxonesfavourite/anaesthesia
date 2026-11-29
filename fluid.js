@@ -55,8 +55,26 @@
   let gl = canvas.getContext("webgl2", ctxOpts);
   const isWebGL2 = !!gl;
   if (!gl) gl = canvas.getContext("webgl", ctxOpts) || canvas.getContext("experimental-webgl", ctxOpts);
-  const fail = () => { canvas.style.background = "radial-gradient(ellipse at 60% 30%, #1a1a1a, #000 60%)"; };
+  const fail = () => { canvas.style.background = "radial-gradient(ellipse at 60% 30%, #1a1a1a, #000 60%)"; goLite(); };
+
+  /* ---------------- lite mode ----------------
+     Without hardware acceleration the browser draws WebGL and CSS effects on the CPU,
+     which steals the frames page scrolling needs. Lite mode (html.lite) renders the smoke
+     at low resolution, freezes it while the page scrolls and drops costly CSS effects.
+     Turned on by a software renderer, a slow first few seconds, or ?lite in the URL. */
+  let lite = false;
+  function goLite() {
+    if (lite) return;
+    lite = true;
+    document.documentElement.classList.add("lite");
+  }
+  if (params.has("lite")) goLite();
   if (!gl) return fail();
+  try {
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = String(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) goLite();
+  } catch (e) {}
 
   let halfFloatType, linear;
   if (isWebGL2) {
@@ -347,9 +365,9 @@
     pressure = doubleFbo(sim.w, sim.h, R, gl.NEAREST);
   }
 
-  const pxRatio = Math.min(devicePixelRatio || 1, 2);
+  const pxRatio = () => (lite ? 0.5 : Math.min(devicePixelRatio || 1, 2));
   function resizeCanvas() {
-    const w = Math.max(1, Math.floor(innerWidth * pxRatio)), h = Math.max(1, Math.floor(innerHeight * pxRatio));
+    const w = Math.max(1, Math.floor(innerWidth * pxRatio())), h = Math.max(1, Math.floor(innerHeight * pxRatio()));
     if (canvas.width === w && canvas.height === h) return false;
     canvas.width = w; canvas.height = h;
     return true;
@@ -538,13 +556,26 @@
 
   /* ---------------- loop ---------------- */
   let last = performance.now(), paused = false;
+  // frame-time probe: if the first ~1.5 s average under ~30 fps, switch to lite
+  let probeFrames = 0, probeStart = 0;
+  // in lite mode the smoke holds still while the page scrolls, and runs at ~30 fps otherwise
+  let scrollingUntil = 0, lastDraw = 0;
+  const markScroll = () => { scrollingUntil = performance.now() + 300; };
+  addEventListener("scroll", markScroll, { passive: true });
+  addEventListener("wheel", markScroll, { passive: true });
   function update(now) {
+    requestAnimationFrame(update);
+    if (!lite) {
+      // skip the first 30 frames (page load jank), then time the next 90
+      if (++probeFrames === 30) probeStart = now;
+      if (probeFrames === 120 && (now - probeStart) / 90 > 33) goLite();
+    }
+    if (lite && (now < scrollingUntil || now - lastDraw < 33)) return;
     const dt = Math.min((now - last) / 1000, 1 / 60) * CFG.TIME_SCALE;
-    last = now;
+    last = now; lastDraw = now;
     if (resizeCanvas()) initFramebuffers();
     if (!paused) tick(dt);
     render();
-    requestAnimationFrame(update);
   }
   requestAnimationFrame(update);
 
