@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ANSTH Music — ANAESTHESIA Music</title>
+  <meta name="description" content="ANAESTHESIA Music (ANSTH Music) — internet music label since 2022." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Michroma&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a href="#top" class="brand" aria-label="ANSTH Music, back to top">
+      <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#playlist">Playlists</a>
+      <a href="#releases">Releases</a>
+      <a href="#artists">Artists</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-label="Intro">
+      <p class="eyebrow">Internet music label since 2022</p>
+      <h1 class="hero-logo">
+        <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+      </h1>
+      <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
+    </section>
+
+    <section class="section about" aria-label="About">
+      <p class="statement">
+        ANAESTHESIA is an independent label built on the internet. We release dark, slow-burning,
+        hypnotic music from artists we find online, and we put every release out ourselves.
+      </p>
+    </section>
+
+    <section class="section" id="playlist">
+      <h2>Playlists</h2>
+      <div class="release-grid" id="playlistGrid"></div>
+    </section>
+
+    <section class="section" id="releases">
+      <div class="section-head">
+        <h2>Releases</h2>
+        <div class="carousel-controls" aria-label="Carousel controls">
+          <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous releases">&larr;</button>
+          <button type="button" class="carousel-btn" data-toggle aria-label="Pause auto-scroll" aria-pressed="false"><span class="ico-pause" aria-hidden="true"></span></button>
+          <button type="button" class="carousel-btn" data-dir="1" aria-label="Next releases">&rarr;</button>
+        </div>
+      </div>
+      <div class="carousel" id="releaseCarousel" role="region" aria-roledescription="carousel" aria-label="Latest releases">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="releaseGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="artists">
+      <h2>Artists</h2>
+      <ul class="artist-list" id="artistList"></ul>
+    </section>
+
+    <section class="section contact" id="contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <p class="label">Send us a demo</p>
+          <a class="big-link" id="contactEmail" href="#"></a>
+          <p class="muted">Private SoundCloud or Google Drive links only, no attachments. We reply when it fits the label.</p>
+        </div>
+        <div>
+          <p class="label">Follow the label</p>
+          <ul class="socials" id="socials"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    <p>© <span id="year"></span> ANAESTHESIA Music</p>
+    <a href="#top" class="to-top">Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- smoke: fluid.js = WebGL fluid simulation (new). To go back, swap for smoke.js -->
+  <script src="fluid.js"></script>
+</body>
+</html>

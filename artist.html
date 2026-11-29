@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artist — ANSTH Music</title>
+  <meta name="description" content="ANAESTHESIA Music (ANSTH Music) artist." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Michroma&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a href="index.html" class="brand" aria-label="ANSTH Music, home">
+      <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html#playlist">Playlists</a>
+      <a href="index.html#releases">Releases</a>
+      <a href="index.html#artists" aria-current="true">Artists</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- filled from SITE.artists in script.js, chosen by ?a=<slug> -->
+  <main id="main"><div id="artistPage"></div></main>
+
+  <footer class="site-footer">
+    <img src="assets/logo.png" alt="ANSTH Music" width="2826" height="252" />
+    <p>© <span id="year"></span> ANAESTHESIA Music</p>
+    <a href="#top" class="to-top">Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="fluid.js"></script>
+</body>
+</html>

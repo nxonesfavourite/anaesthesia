@@ -1,0 +1,7 @@
+# local backups and tooling
+_backup_*/
+.claude/
+
+# working/reference files not used by the site
+anaesthesia style demo.jpg
+ANSTH LOGO2.png
